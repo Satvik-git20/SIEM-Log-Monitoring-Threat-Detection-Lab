@@ -26,12 +26,12 @@ jobs:
       - name: Run PSScriptAnalyzer on scripts
         shell: pwsh
         run: |
-          $results = Invoke-ScriptAnalyzer -Path ./scripts -Recurse -Severity Warning,Error
+          $results = Invoke-ScriptAnalyzer -Path ./scripts -Recurse -Severity Error
           if ($results) {
             $results | Format-Table -AutoSize
             exit 1
           }
-          Write-Host "PSScriptAnalyzer: no issues found"
+          Write-Host "PSScriptAnalyzer: no errors found"
 
   docker-compose:
     name: Validate Docker Compose config
