@@ -24,6 +24,16 @@ Windows endpoint.**
 Detection rules, dashboards and the Threat Hunting view work on the **Basic**
 license; no trial licence is required.
 
+## Lab Detection Screenshot
+
+![SIEM Lab — Detection Dashboard](screenshots/lab-detection.png)
+
+> Place your real detection screenshot at `screenshots/lab-detection.png`.
+> See `screenshots/README.md` for the checklist (visible Kibana URL bar,
+> timestamp/filter, no secrets in frame). Reproducible evidence — validation
+> output, rule exports, field inventory — lives under `tests/validation/results/`
+> and `elastic/` rather than in static images.
+
 > Lab posture: **everything binds to 127.0.0.1 on a single-user workstation.
 > There is no untrusted network path.** This is a documented lab deviation, NOT
 > a production pattern (see `docs/configuration.md#tls-deviation`).
