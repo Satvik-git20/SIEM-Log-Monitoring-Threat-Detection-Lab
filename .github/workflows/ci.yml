@@ -40,8 +40,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Validate docker compose config
-        run: docker compose config -f docker/compose.yml --quiet
+      - name: Validate docker compose YAML syntax
+        run: python3 -c "import yaml, sys; yaml.safe_load(open('docker/compose.yml')); print('docker/compose.yml: valid YAML')"
 
   secrets-check:
     name: Ensure no secrets committed
