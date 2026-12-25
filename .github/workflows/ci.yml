@@ -41,7 +41,13 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Validate docker compose YAML syntax
-        run: python3 -c "import yaml, sys; yaml.safe_load(open('docker/compose.yml')); print('docker/compose.yml: valid YAML')"
+        run: |
+          python3 - <<'EOF'
+          import yaml, sys
+          with open("docker/compose.yml") as f:
+              yaml.safe_load(f)
+          print("docker/compose.yml: valid YAML")
+          EOF
 
   secrets-check:
     name: Ensure no secrets committed
