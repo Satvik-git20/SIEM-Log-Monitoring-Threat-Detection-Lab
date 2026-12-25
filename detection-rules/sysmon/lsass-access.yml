@@ -1,0 +1,28 @@
+title: LSASS Process Access for Credential Dumping
+id: 3f2e8b9a-1c4d-4a7f-9e3d-5b6a7c8d9e0f
+status: stable
+description: Detects processes opening LSASS (lsass.exe) for access, which is indicative of credential dumping activity such as Mimikatz or ProcDump.
+references:
+  - https://attack.mitre.org/techniques/T1003/001/
+author: SIEM Lab
+date: 2026-12-25
+tags:
+  - attack.t1003.001
+  - attack.credential_access
+  - sysmon
+logsource:
+  product: windows
+  service: sysmon
+  category: process_access
+detection:
+  selection:
+    EventID: 10
+    TargetImage|endswith: '\lsass.exe'
+    GrantedAccess|contains:
+      - '0x1010'
+      - '0x1410'
+      - '0x1FFF'
+  condition: selection
+falsepositives:
+  - Security tools or backup software accessing LSASS
+level: critical

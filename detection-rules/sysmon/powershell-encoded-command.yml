@@ -1,0 +1,29 @@
+title: PowerShell Encoded Command Execution
+id: 8c7f1a23-4d90-4e2a-b1f5-3c8e7d6a9b21
+status: stable
+description: Detects PowerShell execution with encoded commands (-EncodedCommand / -enc), a common obfuscation technique used by attackers to hide malicious payloads.
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+author: SIEM Lab
+date: 2026-12-25
+tags:
+  - attack.t1059.001
+  - attack.execution
+  - sysmon
+  - powershell
+logsource:
+  product: windows
+  service: sysmon
+  category: process_creation
+detection:
+  selection:
+    EventID: 1
+    Image|endswith: '\powershell.exe'
+    CommandLine|contains:
+      - '-EncodedCommand'
+      - '-enc'
+      - '-Encodedcommand'
+  condition: selection
+falsepositives:
+  - Legitimate administrative scripts using encoded commands
+level: high

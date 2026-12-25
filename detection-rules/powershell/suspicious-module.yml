@@ -1,0 +1,29 @@
+title: Suspicious PowerShell Module Load
+id: d4e5f6a7-b8c9-0d1e-2f3a-4b5c6d7e8f90
+status: stable
+description: Detects loading of PowerShell modules commonly used for reconnaissance, discovery, or post-exploitation activities.
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+author: SIEM Lab
+date: 2026-12-25
+tags:
+  - attack.t1059.001
+  - attack.discovery
+  - powershell
+logsource:
+  product: windows
+  service: powershell
+  category: module_load
+detection:
+  selection:
+    EventID: 4104
+    ModuleName|contains:
+      - 'PowerSploit'
+      - 'Nishang'
+      - 'Empire'
+      - 'PoshC2'
+      - 'Invoke-Obfuscation'
+  condition: selection
+falsepositives:
+  - Security research or authorized penetration testing
+level: high
